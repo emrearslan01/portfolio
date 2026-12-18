@@ -20,6 +20,11 @@ Plain HTML, CSS and one small JavaScript file. No framework, no build step, no t
 3. Set `data-category` (`data`, `web`, `mobile`, or a new word: the filter button appears by itself).
 4. Replace the placeholder in `<div class="cover">` with `<img src="assets/your-file.webp" alt="...">` and fill in the text and link.
 
+## Publishing
+
+`.github/workflows/deploy.yml` publishes the site to GitHub Pages on every push to `main`.
+One-time setting: **Settings → Pages → Source: GitHub Actions**.
+
 ## Run locally
 
 Any static server works, for example:
