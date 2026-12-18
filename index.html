@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunus Emre Arslan · Projects</title>
+  <meta name="description" content="Portfolio of Yunus Emre Arslan: data, web and mobile projects.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <!-- Set the colour theme before the page is painted (no flash):
+       the saved choice if there is one, otherwise the system setting. -->
+  <script>
+    (function () {
+      var saved = null
+      try { saved = localStorage.getItem('theme') } catch (error) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      document.documentElement.classList.add('js')
+    })()
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Decorative background: soft colour glows and a fine grid. -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="Home"><span class="logo-mark">Y</span>Yunus Emre Arslan</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <p class="status reveal"><span class="dot" aria-hidden="true"></span>[Open to internships · Warsaw]</p>
+      <h1 class="reveal">
+        I build <em>data systems,</em><br>
+        web and mobile apps<br>
+        <span class="soft">that are made to be trusted.</span>
+      </h1>
+      <p class="lead reveal">
+        [One or two sentences about you. Example: "Computer science student who likes to take a
+        project from the database to the screen, and to prove that it works."]
+      </p>
+      <div class="actions reveal">
+        <a class="button primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <!-- Key facts as a strip. Replace with your own numbers. -->
+      <dl class="facts reveal">
+        <div><dt>[N]</dt><dd>projects shipped</dd></div>
+        <div><dt>[N]</dt><dd>years building</dd></div>
+        <div><dt>3</dt><dd>areas: data, web, mobile</dd></div>
+        <div><dt>[City]</dt><dd>based in</dd></div>
+      </dl>
+    </section>
+
+    <!-- A slowly moving line of technologies. The list is repeated once so the loop has no gap. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PostgreSQL</span><span>SQL</span><span>Python</span><span>React</span><span>DuckDB</span><span>Docker</span><span>GitHub Actions</span><span>Power BI</span><span>JavaScript</span><span>Node.js</span><span>Android</span><span>Nuxt</span>
+        <span>PostgreSQL</span><span>SQL</span><span>Python</span><span>React</span><span>DuckDB</span><span>Docker</span><span>GitHub Actions</span><span>Power BI</span><span>JavaScript</span><span>Node.js</span><span>Android</span><span>Nuxt</span>
+      </div>
+    </div>
+
+    <!-- ================= Projects ================= -->
+    <section id="work" class="section">
+      <header class="section-head reveal">
+        <p class="kicker">01 — Selected work</p>
+        <h2>Projects, <em>by category.</em></h2>
+      </header>
+
+      <!-- main.js builds one button per category found in the data-category attributes. -->
+      <div class="filters reveal" id="filters" role="group" aria-label="Filter projects by category"></div>
+
+      <!-- HOW TO ADD A PROJECT: copy one <article class="card project"> block below,
+           set data-category (data, web, mobile, or a new word) and fill in the text. -->
+
+      <!-- Featured project (large) -->
+      <article class="feature project spot reveal" data-category="data">
+        <div class="feature-text">
+          <p class="tag-row"><span class="tag accent">Featured</span><span class="tag">Data warehouse</span><span class="tag">Banking</span></p>
+          <h3>Kestrel Bank: loan portfolio DWH <em>&amp; reconciliation</em></h3>
+          <p class="feature-lead">
+            A bank keeps every loan in two systems, and at month-end they never fully agree.
+            This warehouse loads both, compares them loan by loan, names the reason for each
+            difference with SQL rules, and measures how good those rules are.
+          </p>
+          <dl class="stats">
+            <div><dt data-count="91.6" data-decimals="1" data-suffix="%">91.6%</dt><dd>of the gap explained automatically</dd></div>
+            <div><dt data-count="1" data-decimals="2">1.00</dt><dd>precision and recall vs ground truth</dd></div>
+            <div><dt data-count="35">35</dt><dd>data quality checks per load</dd></div>
+            <div><dt data-count="123">123</dt><dd>automated tests in CI</dd></div>
+          </dl>
+          <p class="stack">PostgreSQL · SQL · Python · Docker · React · DuckDB-WASM · GitHub Actions · Power BI</p>
+          <div class="actions">
+            <a class="button primary" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/emrearslan01/bank-recon-dwh" target="_blank" rel="noreferrer">Code &amp; docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="browser tilt" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer" aria-label="Open the live demo of Kestrel Bank">
+          <span class="browser-bar"><i></i><i></i><i></i><b>emrearslan01.github.io/bank-recon-dwh</b></span>
+          <img src="assets/kestrel-overview.webp" alt="Dashboard of the Kestrel Bank app: portfolio by product, NPL ratio and days past due" width="1600" height="1075" loading="lazy">
+        </a>
+      </article>
+
+      <div class="grid" id="project-grid">
+        <article class="card project spot reveal" data-category="web">
+          <div class="cover" data-index="02"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Web</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="card project spot reveal" data-category="mobile">
+          <div class="cover" data-index="03"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Mobile</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="card project spot reveal" data-category="web">
+          <div class="cover" data-index="04"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Web</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="card project spot reveal" data-category="mobile">
+          <div class="cover" data-index="05"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Mobile</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="card project spot reveal" data-category="data">
+          <div class="cover" data-index="06"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Data</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="card project spot reveal" data-category="other">
+          <div class="cover" data-index="07"><span>[Screenshot]</span></div>
+          <div class="card-body">
+            <p class="tag-row"><span class="tag">Other</span></p>
+            <h3>[Project name]</h3>
+            <p>[One or two sentences: the problem, what you built, the result.]</p>
+            <p class="stack">[Stack]</p>
+            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty" hidden>No projects in this category yet.</p>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section id="about" class="section">
+      <header class="section-head reveal">
+        <p class="kicker">02 — About</p>
+        <h2>A short <em>introduction.</em></h2>
+      </header>
+
+      <div class="bento">
+        <div class="tile tile-bio spot reveal">
+          <p class="big">[Two or three sentences about you: what you study or do, where, and what kind of role you are looking for.]</p>
+        </div>
+        <div class="tile spot reveal">
+          <p class="tile-label">Data</p>
+          <p class="tile-text">SQL · PostgreSQL · star schema · data quality · reconciliation · Power BI</p>
+        </div>
+        <div class="tile spot reveal">
+          <p class="tile-label">Code</p>
+          <p class="tile-text">Python · JavaScript · React · [your other languages]</p>
+        </div>
+        <div class="tile spot reveal">
+          <p class="tile-label">Tools</p>
+          <p class="tile-text">Docker · Git · GitHub Actions · [others]</p>
+        </div>
+        <div class="tile tile-half spot reveal">
+          <p class="tile-label">Education</p>
+          <p class="tile-text">[University, programme, years]</p>
+        </div>
+        <div class="tile tile-half spot reveal">
+          <p class="tile-label">Languages</p>
+          <p class="tile-text">[Turkish · English · Polish]</p>
+        </div>
+        <div class="tile tile-how spot reveal">
+          <p class="tile-label">How I work</p>
+          <ol class="steps">
+            <li><strong>Understand the problem</strong><span>before choosing the tools.</span></li>
+            <li><strong>Build it end to end</strong><span>from the data to the screen.</span></li>
+            <li><strong>Prove it</strong><span>with tests, numbers and a live demo.</span></li>
+            <li><strong>Write it down</strong><span>so the next person can follow.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="section">
+      <div class="cta spot reveal">
+        <p class="kicker">03 — Contact</p>
+        <h2>Let's build <em>something good.</em></h2>
+        <p class="lead">Open to [internships / junior roles] in data and software.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:[EMAIL]">[EMAIL]</a>
+          <a class="button" href="[LINKEDIN]">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Yunus Emre Arslan</span>
+    <span>Hand-written HTML &amp; CSS · no trackers</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
