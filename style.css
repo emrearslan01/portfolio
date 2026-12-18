@@ -367,3 +367,19 @@ h1 .soft { color: var(--muted); font-weight: 500; }
   .steps, .steps.steps-3 { grid-template-columns: 1fr; }
   .feature { border-radius: 22px; }
 }
+
+/* ---------- 11. Experience list and a project cover that links to a live site ---------- */
+.jobs { display: grid; gap: 18px; }
+.jobs li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; font-size: 15px; padding-top: 18px; border-top: 1px solid var(--line); }
+.jobs li:first-child { padding-top: 0; border-top: 0; }
+.jobs strong { font-weight: 650; }
+.jobs em { grid-column: 1; grid-row: 2; font-family: inherit; font-style: normal; font-size: 14px; color: var(--accent); }
+.jobs time { grid-column: 2; grid-row: 1; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap; }
+.jobs span { grid-column: 1 / -1; color: var(--muted); margin-top: 6px; }
+.cover-site { text-decoration: none; color: var(--text); }
+.cover-url { font-family: 'JetBrains Mono', monospace; font-size: 15px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); transition: transform 0.2s ease; }
+.cover-site:hover .cover-url { transform: scale(1.05); }
+@media (max-width: 640px) {
+  .jobs li { grid-template-columns: 1fr; }
+  .jobs time { grid-column: 1; grid-row: 3; margin-top: 2px; }
+}
