@@ -115,32 +115,26 @@
             <a class="button" href="https://github.com/emrearslan01/bank-recon-dwh" target="_blank" rel="noreferrer">Code &amp; docs <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="browser tilt" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer" aria-label="Open the live demo of Kestrel Bank">
-          <span class="browser-bar"><i></i><i></i><i></i><b>emrearslan01.github.io/bank-recon-dwh</b></span>
-          <img src="assets/kestrel-overview.webp" alt="Dashboard of the Kestrel Bank app: portfolio by product, NPL ratio and days past due" width="1600" height="1075" loading="lazy">
-        </a>
+        <!-- Live demo inside the page. Nothing is loaded until the visitor clicks:
+             the demo starts a database in the browser (about 40 MB on the first visit). -->
+        <div class="browser demo" id="kestrel-demo" data-src="https://emrearslan01.github.io/bank-recon-dwh/">
+          <span class="browser-bar"><i></i><i></i><i></i><b>emrearslan01.github.io/bank-recon-dwh</b>
+            <a class="open-tab" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer" aria-label="Open the demo in a new tab">↗</a></span>
+          <div class="demo-stage">
+            <button class="demo-launch" type="button">
+              <!-- A small chart drawn with CSS, only as decoration -->
+              <span class="demo-art" aria-hidden="true"><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:63%"></i><i style="--h:79%"></i><i style="--h:74%"></i><i style="--h:90%"></i></span>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <span class="demo-text"><strong>Launch the live demo</strong><span>Runs here in the page · real SQL in your browser</span></span>
+            </button>
+          </div>
+        </div>
       </article>
 
       <div class="grid" id="project-grid">
-        <article class="card project spot reveal" data-category="data frontend">
-          <div class="cover" data-index="02"><span>Live ZTM data</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Data</span><span class="tag">Frontend</span></p>
-            <h3>Warsaw Transit Pulse</h3>
-            <p>A dashboard built on Warsaw's live ZTM public-transport data.</p>
-          </div>
-        </article>
-        <article class="card project spot reveal" data-category="data">
-          <div class="cover" data-index="03"><span>KSeF invoices</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Data</span></p>
-            <h3>KSeF Invoice Reconciliation</h3>
-            <p>A tool that matches and explains differences across invoice records.</p>
-          </div>
-        </article>
-        <!-- Not a project: a note that more work is on the way. Remove it when you add the next project. -->
+        <!-- Not a project: a note that more work is on the way. Keep it until the grid has three projects. -->
         <article class="card next spot reveal">
-          <div class="cover" data-index="04"><span>In progress</span></div>
+          <div class="cover" data-index="02"><span>In progress</span></div>
           <div class="card-body">
             <p class="tag-row"><span class="tag">Coming next</span></p>
             <h3>More projects on the way</h3>

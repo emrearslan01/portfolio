@@ -124,19 +124,24 @@ for (const element of document.querySelectorAll('.spot')) {
   })
 }
 
-// --------------------------------------------- 6. Screenshot tilts to the mouse
-if (!reducedMotion) {
-  for (const element of document.querySelectorAll('.tilt')) {
-    element.addEventListener('pointermove', (event) => {
-      const box = element.getBoundingClientRect()
-      const x = (event.clientX - box.left) / box.width - 0.5 // -0.5 (left) .. 0.5 (right)
-      const y = (event.clientY - box.top) / box.height - 0.5
-      element.style.transform = `perspective(1200px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`
+// ------------------------------------------------ 6. Live demo on click
+// The demo is a whole web app with an in-browser database, so it is loaded only
+// when the visitor asks for it: the button is replaced by an <iframe> of the app.
+for (const demo of document.querySelectorAll('.demo')) {
+  const stage = demo.querySelector('.demo-stage')
+  const launch = demo.querySelector('.demo-launch')
+  launch.addEventListener('click', () => {
+    demo.classList.add('loading')
+    const frame = document.createElement('iframe')
+    frame.src = demo.dataset.src
+    frame.title = 'Live demo'
+    frame.loading = 'eager'
+    frame.addEventListener('load', () => {
+      launch.remove() // show the app once its page has arrived
+      demo.classList.remove('loading')
     })
-    element.addEventListener('pointerleave', () => {
-      element.style.transform = ''
-    })
-  }
+    stage.append(frame)
+  })
 }
 
 // ------------------------------------- 7. Navigation bar and progress line
