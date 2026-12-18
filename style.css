@@ -409,3 +409,28 @@ h1 .soft { color: var(--muted); font-weight: 500; }
   .next-strip { grid-template-columns: 1fr; gap: 10px; }
   .next-index { display: none; }
 }
+
+/* ---------- 13. Third project: text on the left, three phone screens fanned out ---------- */
+.feature-small.feature-plain { grid-template-columns: 1fr 1.05fr; }
+.feature-small.feature-plain .feature-text { order: 0; }
+.phones {
+  position: relative; display: block; aspect-ratio: 16 / 12; border-radius: 18px; overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 50% 110%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(160deg, #8a2f35, #5c1d22);
+  box-shadow: var(--shadow);
+}
+.phone {
+  position: absolute; bottom: -14%; width: 36%; height: auto; border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); transition: transform 0.35s ease;
+}
+.phone-mid { left: 32%; bottom: -8%; width: 38%; z-index: 2; }
+.phone-left { left: 6%; transform: rotate(-7deg); }
+.phone-right { right: 6%; transform: rotate(7deg); }
+.phones:hover .phone-mid { transform: translateY(-8px); }
+.phones:hover .phone-left { transform: rotate(-9deg) translateX(-6px); }
+.phones:hover .phone-right { transform: rotate(9deg) translateX(6px); }
+@media (max-width: 960px) {
+  .feature-small.feature-plain { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .phone { transition: none; } }

@@ -31,7 +31,7 @@ Plain HTML, CSS and one small JavaScript file. No framework, no build step, no t
 </article>
 ```
 
-3. `data-category` takes one or more of `data`, `frontend`, `end-to-end`, separated by spaces. A new word creates a new filter button by itself; give it a readable name in `CATEGORY_NAMES` in `main.js`.
+3. `data-category` takes one or more of `data`, `frontend`, `mobile`, `end-to-end`, separated by spaces. A new word creates a new filter button by itself; give it a readable name in `CATEGORY_NAMES` in `main.js`.
 4. The filter buttons appear as soon as there are two projects. Remove the "More projects on the way" strip when the grid has three cards.
 5. A larger project can use the same layout as the two at the top: copy an `<article class="feature ...">` block. Add `feature-small` for the smaller, mirrored version.
 
