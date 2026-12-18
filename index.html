@@ -64,7 +64,7 @@
       <dl class="facts reveal">
         <div><dt>MSc</dt><dd>Computer Science · Data Science, PJATK</dd></div>
         <div><dt>BSc</dt><dd>Computer Engineering, Çankaya University</dd></div>
-        <div><dt>VeriPark</dt><dd>data analyst intern, banking software</dd></div>
+        <div><dt>SQL + Python</dt><dd>T-SQL, PostgreSQL, pandas</dd></div>
         <div><dt>Warsaw</dt><dd>right to work in Poland</dd></div>
       </dl>
     </section>
@@ -131,30 +131,40 @@
         </div>
       </article>
 
-      <div class="grid" id="project-grid">
-        <article class="card project spot reveal" data-category="end-to-end">
-          <a class="cover cover-site" data-index="02" href="https://socialboostart.com" target="_blank" rel="noreferrer" aria-label="Open socialboostart.com">
-            <span class="cover-url">socialboostart.com <span aria-hidden="true">↗</span></span>
-          </a>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Live product</span><span class="tag">End to end</span></p>
-            <h3>Socialboostart</h3>
-            <p>An online marketing (SMM) platform that I built and run end to end, from the website to working with customers.</p>
-            <a class="link" href="https://socialboostart.com" target="_blank" rel="noreferrer">Visit socialboostart.com <span aria-hidden="true">↗</span></a>
+      <!-- Second project: the same layout as the featured one, smaller and mirrored. -->
+      <article class="feature feature-small project spot reveal" data-category="end-to-end">
+        <div class="feature-text">
+          <p class="tag-row"><span class="tag">Live product</span><span class="tag">End to end</span><span class="tag">E-commerce</span></p>
+          <h3>Socialboostart: <em>social media growth platform</em></h3>
+          <p class="feature-lead">
+            An e-commerce platform for social media growth services that I built and run end to end:
+            the service catalogue and combo packages, checkout without passwords, order tracking,
+            customer support, a blog and a referral programme.
+          </p>
+          <dl class="stats stats-3">
+            <div><dt data-count="7">7</dt><dd>platforms</dd></div>
+            <div><dt data-count="36">36</dt><dd>services</dd></div>
+            <div><dt data-count="4">4</dt><dd>combo packages</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button primary" href="https://www.socialboostart.com/" target="_blank" rel="noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
+        </div>
+        <a class="browser shot" href="https://www.socialboostart.com/" target="_blank" rel="noreferrer" aria-label="Open socialboostart.com">
+          <span class="browser-bar"><i></i><i></i><i></i><b>socialboostart.com</b></span>
+          <img src="assets/socialboostart-home.webp" alt="The Socialboostart home page" width="1440" height="810" loading="lazy">
+        </a>
+      </article>
 
-        <!-- Not a project: a note that more work is on the way. Keep it until the grid has three projects. -->
-        <article class="card next spot reveal">
-          <div class="cover" data-index="03"><span>In progress</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Coming next</span></p>
-            <h3>More projects on the way</h3>
-            <p>New software and data projects are added here with their code, documentation and results.</p>
-            <a class="link" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">Follow on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
+      <!-- Smaller projects go here as cards (see README.md). The grid hides itself while empty. -->
+      <div class="grid" id="project-grid"></div>
+
+      <!-- Not a project: a note that more work is on the way. Remove it once there are three cards in the grid. -->
+      <a class="next-strip spot reveal" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">
+        <span class="next-index" aria-hidden="true">03</span>
+        <span class="next-text"><strong>More projects on the way</strong><span>New software and data projects are added here with their code, documentation and results.</span></span>
+        <span class="next-link">Follow on GitHub <span aria-hidden="true">↗</span></span>
+      </a>
       <p class="empty" id="empty" hidden>No projects in this category yet.</p>
     </section>
 
