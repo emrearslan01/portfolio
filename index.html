@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yunus Emre Arslan · Projects</title>
-  <meta name="description" content="Portfolio of Yunus Emre Arslan: data, web and mobile projects.">
+  <title>Yunus Emre Arslan · Software &amp; data</title>
+  <meta name="description" content="Yunus Emre Arslan: software and data, built in Warsaw. Computer Engineering graduate, Computer Science master's student (Data Science) at PJATK.">
   <meta name="theme-color" content="#0a0b0d">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,35 +49,31 @@
   <main id="top">
     <!-- ================= Hero ================= -->
     <section class="hero">
-      <p class="status reveal"><span class="dot" aria-hidden="true"></span>[Open to internships · Warsaw]</p>
+      <p class="status reveal"><span class="dot" aria-hidden="true"></span>Open to software &amp; data roles · Warsaw</p>
       <h1 class="reveal">
-        I build <em>data systems,</em><br>
-        web and mobile apps<br>
-        <span class="soft">that are made to be trusted.</span>
+        Yunus Emre Arslan<br>
+        <span class="soft">Software &amp; data, <em>built in Warsaw.</em></span>
       </h1>
-      <p class="lead reveal">
-        [One or two sentences about you. Example: "Computer science student who likes to take a
-        project from the database to the screen, and to prove that it works."]
-      </p>
+      <p class="lead reveal">I turn real-world problems into clean, working products.</p>
       <div class="actions reveal">
-        <a class="button primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#work">See the projects <span aria-hidden="true">↓</span></a>
+        <a class="button" href="https://www.linkedin.com/in/yunus-emre-arslan-3234571b4" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
 
-      <!-- Key facts as a strip. Replace with your own numbers. -->
       <dl class="facts reveal">
-        <div><dt>[N]</dt><dd>projects shipped</dd></div>
-        <div><dt>[N]</dt><dd>years building</dd></div>
-        <div><dt>3</dt><dd>areas: data, web, mobile</dd></div>
-        <div><dt>[City]</dt><dd>based in</dd></div>
+        <div><dt>MSc</dt><dd>Computer Science · Data Science, PJATK</dd></div>
+        <div><dt>BSc</dt><dd>Computer Engineering</dd></div>
+        <div><dt>Founder</dt><dd>Socialboostart, SMM platform</dd></div>
+        <div><dt>Warsaw</dt><dd>based in, since 2026</dd></div>
       </dl>
     </section>
 
     <!-- A slowly moving line of technologies. The list is repeated once so the loop has no gap. -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>PostgreSQL</span><span>SQL</span><span>Python</span><span>React</span><span>DuckDB</span><span>Docker</span><span>GitHub Actions</span><span>Power BI</span><span>JavaScript</span><span>Node.js</span><span>Android</span><span>Nuxt</span>
-        <span>PostgreSQL</span><span>SQL</span><span>Python</span><span>React</span><span>DuckDB</span><span>Docker</span><span>GitHub Actions</span><span>Power BI</span><span>JavaScript</span><span>Node.js</span><span>Android</span><span>Nuxt</span>
+        <span>React</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>pandas</span><span>Power BI</span><span>DuckDB</span><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>REST APIs</span>
+        <span>React</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>pandas</span><span>Power BI</span><span>DuckDB</span><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>REST APIs</span>
       </div>
     </div>
 
@@ -85,24 +81,27 @@
     <section id="work" class="section">
       <header class="section-head reveal">
         <p class="kicker">01 — Selected work</p>
-        <h2>Projects, <em>by category.</em></h2>
+        <h2>Selected <em>projects.</em></h2>
       </header>
 
-      <!-- main.js builds one button per category found in the data-category attributes. -->
+      <!-- main.js builds one button per category found in the data-category attributes.
+           The buttons appear once there are at least two projects. -->
       <div class="filters reveal" id="filters" role="group" aria-label="Filter projects by category"></div>
 
-      <!-- HOW TO ADD A PROJECT: copy one <article class="card project"> block below,
-           set data-category (data, web, mobile, or a new word) and fill in the text. -->
+      <!-- HOW TO ADD A PROJECT: see README.md. In short: copy the example block in the
+           grid below, set data-category (one or more of: data frontend
+           end-to-end, separated by spaces) and fill in the text. -->
 
       <!-- Featured project (large) -->
-      <article class="feature project spot reveal" data-category="data">
+      <article class="feature project spot reveal" data-category="data end-to-end">
         <div class="feature-text">
-          <p class="tag-row"><span class="tag accent">Featured</span><span class="tag">Data warehouse</span><span class="tag">Banking</span></p>
+          <p class="tag-row"><span class="tag accent">Featured</span><span class="tag">Data</span><span class="tag">End to end</span><span class="tag">Banking</span></p>
           <h3>Kestrel Bank: loan portfolio DWH <em>&amp; reconciliation</em></h3>
           <p class="feature-lead">
             A bank keeps every loan in two systems, and at month-end they never fully agree.
-            This warehouse loads both, compares them loan by loan, names the reason for each
-            difference with SQL rules, and measures how good those rules are.
+            I analysed why, turned each cause into a SQL rule, and built the warehouse that
+            explains the difference loan by loan, with data quality checks, a measured
+            accuracy, a web dashboard and a Power BI model.
           </p>
           <dl class="stats">
             <div><dt data-count="91.6" data-decimals="1" data-suffix="%">91.6%</dt><dd>of the gap explained automatically</dd></div>
@@ -123,64 +122,30 @@
       </article>
 
       <div class="grid" id="project-grid">
-        <article class="card project spot reveal" data-category="web">
-          <div class="cover" data-index="02"><span>[Screenshot]</span></div>
+        <article class="card project spot reveal" data-category="data frontend">
+          <div class="cover" data-index="02"><span>Live ZTM data</span></div>
           <div class="card-body">
-            <p class="tag-row"><span class="tag">Web</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="card project spot reveal" data-category="mobile">
-          <div class="cover" data-index="03"><span>[Screenshot]</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Mobile</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="card project spot reveal" data-category="web">
-          <div class="cover" data-index="04"><span>[Screenshot]</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Web</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="card project spot reveal" data-category="mobile">
-          <div class="cover" data-index="05"><span>[Screenshot]</span></div>
-          <div class="card-body">
-            <p class="tag-row"><span class="tag">Mobile</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+            <p class="tag-row"><span class="tag">Data</span><span class="tag">Frontend</span></p>
+            <h3>Warsaw Transit Pulse</h3>
+            <p>A dashboard built on Warsaw's live ZTM public-transport data.</p>
           </div>
         </article>
         <article class="card project spot reveal" data-category="data">
-          <div class="cover" data-index="06"><span>[Screenshot]</span></div>
+          <div class="cover" data-index="03"><span>KSeF invoices</span></div>
           <div class="card-body">
             <p class="tag-row"><span class="tag">Data</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+            <h3>KSeF Invoice Reconciliation</h3>
+            <p>A tool that matches and explains differences across invoice records.</p>
           </div>
         </article>
-        <article class="card project spot reveal" data-category="other">
-          <div class="cover" data-index="07"><span>[Screenshot]</span></div>
+        <!-- Not a project: a note that more work is on the way. Remove it when you add the next project. -->
+        <article class="card next spot reveal">
+          <div class="cover" data-index="04"><span>In progress</span></div>
           <div class="card-body">
-            <p class="tag-row"><span class="tag">Other</span></p>
-            <h3>[Project name]</h3>
-            <p>[One or two sentences: the problem, what you built, the result.]</p>
-            <p class="stack">[Stack]</p>
-            <a class="link" href="#">View project <span aria-hidden="true">↗</span></a>
+            <p class="tag-row"><span class="tag">Coming next</span></p>
+            <h3>More projects on the way</h3>
+            <p>New software and data projects are added here with their code, documentation and results.</p>
+            <a class="link" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">Follow on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -191,41 +156,39 @@
     <section id="about" class="section">
       <header class="section-head reveal">
         <p class="kicker">02 — About</p>
-        <h2>A short <em>introduction.</em></h2>
+        <h2>About <em>me.</em></h2>
       </header>
 
       <div class="bento">
         <div class="tile tile-bio spot reveal">
-          <p class="big">[Two or three sentences about you: what you study or do, where, and what kind of role you are looking for.]</p>
+          <p class="big">I'm a Computer Engineering graduate and a Computer Science Master's student specializing in Data Science at PJATK in Warsaw. In 2026 I moved from Turkey to Poland to build a career at the intersection of <em>software development</em> and <em>data.</em></p>
         </div>
-        <div class="tile spot reveal">
-          <p class="tile-label">Data</p>
-          <p class="tile-text">SQL · PostgreSQL · star schema · data quality · reconciliation · Power BI</p>
+        <div class="tile tile-half spot reveal">
+          <p class="tile-label">What drives me</p>
+          <p class="tile-text">I like taking messy, real-world problems and turning them into something that actually works — a responsive React frontend, a pipeline that makes sense of live city data, or a product I run end to end.</p>
         </div>
-        <div class="tile spot reveal">
-          <p class="tile-label">Code</p>
-          <p class="tile-text">Python · JavaScript · React · [your other languages]</p>
+        <div class="tile tile-half spot reveal">
+          <p class="tile-label">Before Warsaw</p>
+          <p class="tile-text">I founded and ran Socialboostart, an online marketing (SMM) platform, and spent years in real estate sales back in Turkey — so I look at every product from both the engineering side and the customer side.</p>
         </div>
-        <div class="tile spot reveal">
-          <p class="tile-label">Tools</p>
-          <p class="tile-text">Docker · Git · GitHub Actions · [others]</p>
+        <div class="tile tile-how spot reveal">
+          <p class="tile-label">What I do</p>
+          <ol class="steps steps-3">
+            <li><strong>Frontend</strong><span>React, modern JavaScript, responsive and clean UI.</span></li>
+            <li><strong>Data &amp; analytics</strong><span>Python, SQL, turning raw data into insight.</span></li>
+            <li><strong>End to end</strong><span>From idea and design to a deployed, working product.</span></li>
+          </ol>
         </div>
         <div class="tile tile-half spot reveal">
           <p class="tile-label">Education</p>
-          <p class="tile-text">[University, programme, years]</p>
+          <ul class="edu">
+            <li><strong>MSc Computer Science, Data Science</strong><span>Polish-Japanese Academy of Information Technology (PJATK), Warsaw · in progress</span></li>
+            <li><strong>BSc Computer Engineering</strong><span>Turkey</span></li>
+          </ul>
         </div>
         <div class="tile tile-half spot reveal">
-          <p class="tile-label">Languages</p>
-          <p class="tile-text">[Turkish · English · Polish]</p>
-        </div>
-        <div class="tile tile-how spot reveal">
-          <p class="tile-label">How I work</p>
-          <ol class="steps">
-            <li><strong>Understand the problem</strong><span>before choosing the tools.</span></li>
-            <li><strong>Build it end to end</strong><span>from the data to the screen.</span></li>
-            <li><strong>Prove it</strong><span>with tests, numbers and a live demo.</span></li>
-            <li><strong>Write it down</strong><span>so the next person can follow.</span></li>
-          </ol>
+          <p class="tile-label">Tools</p>
+          <p class="tile-text">React · JavaScript · Python · SQL · PostgreSQL · pandas · Power BI · Docker · Git · GitHub Actions</p>
         </div>
       </div>
     </section>
@@ -234,11 +197,11 @@
     <section id="contact" class="section">
       <div class="cta spot reveal">
         <p class="kicker">03 — Contact</p>
-        <h2>Let's build <em>something good.</em></h2>
-        <p class="lead">Open to [internships / junior roles] in data and software.</p>
+        <h2>Let's <em>talk.</em></h2>
+        <p class="lead">Open to software and data roles in Warsaw.</p>
         <div class="actions">
-          <a class="button primary" href="mailto:[EMAIL]">[EMAIL]</a>
-          <a class="button" href="[LINKEDIN]">LinkedIn <span aria-hidden="true">↗</span></a>
+          <!-- To add e-mail: <a class="button" href="mailto:you@example.com">you@example.com</a> -->
+          <a class="button primary" href="https://www.linkedin.com/in/yunus-emre-arslan-3234571b4" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>

@@ -17,19 +17,26 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
 })
 
 // ------------------------------------------------------ 2. Category filter
-// Each project element has data-category="data" / "web" / "mobile" / ...
+// Each project has data-category with one or more codes separated by spaces,
+// e.g. data-category="data frontend". It then appears under both.
 const projects = [...document.querySelectorAll('.project')]
 const filters = document.getElementById('filters')
 const emptyNote = document.getElementById('empty')
+const categoriesOf = (project) => project.dataset.category.split(' ')
 
 // Button text per category code; an unknown code is shown with a capital letter.
-const CATEGORY_NAMES = { all: 'All', data: 'Data', web: 'Web', mobile: 'Mobile', other: 'Other' }
+const CATEGORY_NAMES = {
+  all: 'All',
+  data: 'Data',
+  frontend: 'Frontend',
+  'end-to-end': 'End to end',
+}
 const categoryName = (code) => CATEGORY_NAMES[code] ?? code.charAt(0).toUpperCase() + code.slice(1)
 
 function showCategory(category) {
   let visible = 0
   for (const project of projects) {
-    const show = category === 'all' || project.dataset.category === category
+    const show = category === 'all' || categoriesOf(project).includes(category)
     project.hidden = !show
     if (show) {
       visible += 1
@@ -42,19 +49,22 @@ function showCategory(category) {
   }
 }
 
-// One button for "all", then one per category that occurs, in page order.
-const categories = ['all', ...new Set(projects.map((project) => project.dataset.category))]
-for (const category of categories) {
-  const count = category === 'all' ? projects.length : projects.filter((p) => p.dataset.category === category).length
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'filter'
-  button.dataset.category = category
-  button.innerHTML = `${categoryName(category)}<span class="count">${count}</span>`
-  button.addEventListener('click', () => showCategory(category))
-  filters.append(button)
+// Filtering one project makes no sense: the buttons appear from two projects on.
+if (projects.length >= 2) {
+  // One button for "all", then one per category that occurs, in page order.
+  const categories = ['all', ...new Set(projects.flatMap(categoriesOf))]
+  for (const category of categories) {
+    const count = category === 'all' ? projects.length : projects.filter((p) => categoriesOf(p).includes(category)).length
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'filter'
+    button.dataset.category = category
+    button.innerHTML = `${categoryName(category)}<span class="count">${count}</span>`
+    button.addEventListener('click', () => showCategory(category))
+    filters.append(button)
+  }
+  showCategory('all')
 }
-for (const button of filters.children) button.setAttribute('aria-pressed', String(button.dataset.category === 'all'))
 
 // ------------------------------------------------------ 3. Reveal on scroll
 // Elements with class "reveal" fade in when they enter the window.

@@ -16,9 +16,23 @@ Plain HTML, CSS and one small JavaScript file. No framework, no build step, no t
 ## Add a project
 
 1. Put a screenshot in `assets/` (about 1600 px wide, `.webp` or `.jpg`).
-2. In `index.html`, copy one `<article class="card project ...">` block inside `<div class="grid">`.
-3. Set `data-category` (`data`, `web`, `mobile`, or a new word: the filter button appears by itself).
-4. Replace the placeholder in `<div class="cover">` with `<img src="assets/your-file.webp" alt="...">` and fill in the text and link.
+2. In `index.html`, add an `<article class="card project spot reveal" data-category="...">` block inside `<div class="grid">`. A full example:
+
+```html
+<article class="card project spot reveal" data-category="data">
+  <div class="cover" data-index="03"><img src="assets/my-project.webp" alt="What the screenshot shows"></div>
+  <div class="card-body">
+    <p class="tag-row"><span class="tag">Data</span></p>
+    <h3>Project name</h3>
+    <p>One or two sentences: the question, what you did, the result.</p>
+    <p class="stack">SQL · Python · Power BI</p>
+    <a class="link" href="https://github.com/emrearslan01/...">View project <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+```
+
+3. `data-category` takes one or more of `data`, `frontend`, `end-to-end`, separated by spaces. A new word creates a new filter button by itself; give it a readable name in `CATEGORY_NAMES` in `main.js`.
+4. The filter buttons appear as soon as there are two projects. Remove the "More projects on the way" card when the grid is full.
 
 ## Publishing
 

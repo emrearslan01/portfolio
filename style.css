@@ -279,6 +279,14 @@ h1 .soft { color: var(--muted); font-weight: 500; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; font-size: 15px; }
 .steps li::before { content: counter(step, decimal-leading-zero); grid-row: span 2; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px; line-height: 1; color: var(--accent); }
 .steps span { color: var(--muted); }
+.edu { display: grid; gap: 12px; }
+.edu li { display: grid; font-size: 15px; }
+.edu span { color: var(--muted); }
+.big em { font-size: 1.08em; color: var(--accent); }
+.filters:empty { display: none; }
+.card.next { border-style: dashed; }
+.steps.steps-3 { grid-template-columns: repeat(3, 1fr); }
+.tile-half .tile-text { color: var(--muted); }
 
 /* ---------- 10. Contact and footer ---------- */
 .cta {
@@ -315,7 +323,7 @@ h1 .soft { color: var(--muted); font-weight: 500; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .tile { grid-column: span 3; }
   .tile-bio, .tile-how { grid-column: span 6; }
-  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps, .steps.steps-3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -325,6 +333,6 @@ h1 .soft { color: var(--muted); font-weight: 500; }
   .facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: 22px; }
   .grid { grid-template-columns: 1fr; }
   .tile, .tile-half, .tile-how { grid-column: span 6; }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .steps.steps-3 { grid-template-columns: 1fr; }
   .feature { border-radius: 22px; }
 }
