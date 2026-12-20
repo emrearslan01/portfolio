@@ -10,7 +10,7 @@ Plain HTML, CSS and one small JavaScript file. No framework, no build step, no t
 |---|---|
 | `index.html` | All content |
 | `style.css` | All styling; light and dark colours are CSS variables at the top |
-| `main.js` | Theme switch, category filter, in-page demos |
+| `main.js` | Theme switch, category filter |
 | `assets/` | Fonts, favicon, project screenshots |
 
 ## Add a project
@@ -42,7 +42,6 @@ Plain HTML, CSS and one small JavaScript file. No framework, no build step, no t
 ```
 
 3. `data-category` takes one or more of `data`, `frontend`, `mobile`, `end-to-end`, separated by spaces. A new word creates a new filter button by itself; give it a readable name in `CATEGORY_NAMES` in `main.js`.
-4. For a demo that runs inside the page, copy a `<div class="browser demo" data-src="...">` block from the first two projects instead of the screenshot. Nothing is loaded until the visitor clicks.
 
 ## Design rules
 
