@@ -136,24 +136,7 @@ h3 { font-size: 16px; font-weight: 650; }
 .browser { display: block; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--surface-2); text-decoration: none; }
 .browser-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
 .browser-bar b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.open-tab { color: var(--muted); white-space: nowrap; text-decoration: none; }
-.open-tab:hover { color: var(--text); }
 .browser.shot:hover { border-color: var(--text); }
-
-/* live demo: a button until the visitor asks for it, then an iframe */
-.demo-stage { position: relative; aspect-ratio: 16 / 11; }
-.demo-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-.demo-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-/* a veil over the screenshot keeps the button text readable */
-.demo-poster + .demo-launch { background: color-mix(in srgb, var(--surface-2) 82%, transparent); }
-.demo-launch { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; padding: 16px; }
-.demo-play { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--bg); font-size: 17px; padding-left: 3px; }
-.demo-launch:hover .demo-play { opacity: 0.85; }
-.demo-text { display: grid; gap: 2px; text-align: center; }
-.demo-text strong { font-size: 16px; }
-.demo-text span { font-size: 13px; color: var(--muted); }
-.demo.loading .demo-text strong::after { content: ' · loading…'; font-weight: 400; color: var(--muted); }
 
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-2); }
 .phones img { border-radius: 10px; border: 1px solid var(--line); }

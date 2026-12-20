@@ -1,5 +1,5 @@
 // Small enhancements. Without this file the page still shows everything;
-// it only loses the theme switch, the filter buttons and the in-page demos.
+// it only loses the theme switch and the filter buttons.
 
 // ---------------------------------------------------------------- 1. Theme
 // The script in <head> already set data-theme. The button switches it and
@@ -62,25 +62,5 @@ if (projects.length >= 2) {
   showCategory('all')
 }
 
-// ------------------------------------------------ 3. Live demo on click
-// The demo is a whole web app with an in-browser database, so it is loaded only
-// when the visitor asks for it: the button is replaced by an <iframe> of the app.
-for (const demo of document.querySelectorAll('.demo')) {
-  const stage = demo.querySelector('.demo-stage')
-  const launch = demo.querySelector('.demo-launch')
-  launch.addEventListener('click', () => {
-    demo.classList.add('loading')
-    const frame = document.createElement('iframe')
-    frame.src = demo.dataset.src
-    frame.title = 'Live demo'
-    frame.loading = 'eager'
-    frame.addEventListener('load', () => {
-      launch.remove() // show the app once its page has arrived
-      demo.classList.remove('loading')
-    })
-    stage.append(frame)
-  })
-}
-
-// ------------------------------------------------------------- 4. Footer year
+// ------------------------------------------------------------- 3. Footer year
 document.getElementById('year').textContent = new Date().getFullYear()
