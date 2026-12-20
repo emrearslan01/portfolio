@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yunus Emre Arslan · Software &amp; data</title>
+  <title>Yunus Emre Arslan · Data analyst, Warsaw</title>
   <meta name="description" content="Yunus Emre Arslan: data and software, built in Warsaw. SQL, Python and reporting for banking and financial services. MSc Computer Science (Data Science) student at PJATK.">
-  <meta name="theme-color" content="#0a0b0d">
+  <meta name="theme-color" content="#0f1012">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -17,27 +17,19 @@
       try { saved = localStorage.getItem('theme') } catch (error) {}
       var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
       document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      document.documentElement.classList.add('js')
     })()
   </script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- Decorative background: soft colour glows and a fine grid. -->
-  <div class="backdrop" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="grid-lines"></div>
-  </div>
+  <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a class="logo" href="#top" aria-label="Home"><span class="logo-mark">Y</span>Yunus Emre Arslan</a>
+      <a class="logo" href="#top">Yunus Emre Arslan</a>
       <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
@@ -47,67 +39,56 @@
   </header>
 
   <main id="top">
-    <!-- ================= Hero ================= -->
+    <!-- ================= Intro ================= -->
     <section class="hero">
-      <p class="status reveal"><span class="dot" aria-hidden="true"></span>Open to junior data &amp; reporting analyst roles · Warsaw</p>
-      <h1 class="reveal">
-        Yunus Emre Arslan<br>
-        <span class="soft">Software &amp; data, <em>built in Warsaw.</em></span>
-      </h1>
-      <p class="lead reveal">I turn real-world problems into clean, working products.</p>
-      <div class="actions reveal">
-        <a class="button primary" href="#work">See the projects <span aria-hidden="true">↓</span></a>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to junior data &amp; reporting analyst roles · Warsaw</p>
+      <h1>Yunus Emre Arslan</h1>
+      <p class="role">Data analyst with a software engineering background.</p>
+      <p class="lead">
+        I work with SQL and Python on banking and financial data: cleaning, modelling, reconciliation
+        and reporting. I also build the software around it, so a finished analysis ships as a tool people can use.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="mailto:ynsemrearsln23@gmail.com">Email me</a>
         <a class="button" href="https://www.linkedin.com/in/yunus-emre-arslan-3234571b4" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
 
-      <dl class="facts reveal">
-        <div><dt>MSc</dt><dd>Computer Science · Data Science, PJATK</dd></div>
-        <div><dt>BSc</dt><dd>Computer Engineering, Çankaya University</dd></div>
-        <div><dt>SQL + Python</dt><dd>T-SQL, PostgreSQL, pandas</dd></div>
-        <div><dt>Warsaw</dt><dd>right to work in Poland</dd></div>
+      <dl class="facts">
+        <div><dt>Education</dt><dd>MSc Computer Science (Data Science), PJATK · BSc Computer Engineering, Çankaya University</dd></div>
+        <div><dt>Core tools</dt><dd>SQL (T-SQL, PostgreSQL), Python (pandas), Power BI</dd></div>
+        <div><dt>Location</dt><dd>Warsaw · right to work in Poland</dd></div>
+        <div><dt>Languages</dt><dd>English C1 · Turkish native · German A2 · Polish A1</dd></div>
       </dl>
     </section>
 
-    <!-- A slowly moving line of technologies. The list is repeated once so the loop has no gap. -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>SQL</span><span>T-SQL</span><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>LightGBM</span><span>DuckDB</span><span>Power BI</span><span>Docker</span><span>Git</span><span>Jira</span><span>React</span><span>TypeScript</span><span>REST APIs</span>
-        <span>SQL</span><span>T-SQL</span><span>PostgreSQL</span><span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>LightGBM</span><span>DuckDB</span><span>Power BI</span><span>Docker</span><span>Git</span><span>Jira</span><span>React</span><span>TypeScript</span><span>REST APIs</span>
-      </div>
-    </div>
-
     <!-- ================= Projects ================= -->
-    <section id="work" class="section">
-      <header class="section-head reveal">
-        <p class="kicker">01 — Selected work</p>
-        <h2>Selected <em>projects.</em></h2>
+    <section id="projects" class="section">
+      <header class="section-head">
+        <h2>Projects</h2>
+        <p>Two data projects for banking with live demos, then three products I built and shipped.</p>
       </header>
 
-      <!-- main.js builds one button per category found in the data-category attributes.
-           The buttons appear once there are at least two projects. -->
-      <div class="filters reveal" id="filters" role="group" aria-label="Filter projects by category"></div>
+      <!-- main.js builds one button per category found in the data-category attributes. -->
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
 
-      <!-- HOW TO ADD A PROJECT: see README.md. In short: copy the example block in the
-           grid below, set data-category (one or more of: data frontend
-           end-to-end, separated by spaces) and fill in the text. -->
+      <!-- HOW TO ADD A PROJECT: see README.md. Copy one <article class="project"> block. -->
 
-      <!-- Featured project (large) -->
-      <article class="feature project spot reveal" data-category="data end-to-end">
-        <div class="feature-text">
-          <p class="tag-row"><span class="tag accent">Featured</span><span class="tag">Data</span><span class="tag">End to end</span><span class="tag">Banking</span></p>
-          <h3>Kestrel Bank: loan portfolio DWH <em>&amp; reconciliation</em></h3>
-          <p class="feature-lead">
+      <article class="project" data-category="data end-to-end">
+        <div class="project-text">
+          <p class="meta"><span class="index">01</span>Data · Banking · End to end</p>
+          <h3>Kestrel Bank: loan portfolio DWH &amp; reconciliation</h3>
+          <p class="summary">
             A bank keeps every loan in two systems, and at month-end they never fully agree.
             I analysed why, turned each cause into a SQL rule, and built the warehouse that
             explains the difference loan by loan, with data quality checks, a measured
             accuracy, a web dashboard and a Power BI model.
           </p>
           <dl class="stats">
-            <div><dt data-count="91.6" data-decimals="1" data-suffix="%">91.6%</dt><dd>of the gap explained automatically</dd></div>
-            <div><dt data-count="1" data-decimals="2">1.00</dt><dd>precision and recall vs ground truth</dd></div>
-            <div><dt data-count="35">35</dt><dd>data quality checks per load</dd></div>
-            <div><dt data-count="123">123</dt><dd>automated tests in CI</dd></div>
+            <div><dt>91.6%</dt><dd>of the gap explained automatically</dd></div>
+            <div><dt>1.00</dt><dd>precision and recall vs ground truth</dd></div>
+            <div><dt>35</dt><dd>data quality checks per load</dd></div>
+            <div><dt>123</dt><dd>automated tests in CI</dd></div>
           </dl>
           <p class="stack">PostgreSQL · SQL · Python · Docker · React · DuckDB-WASM · GitHub Actions · Power BI</p>
           <div class="actions">
@@ -117,36 +98,33 @@
         </div>
         <!-- Live demo inside the page. Nothing is loaded until the visitor clicks:
              the demo starts a database in the browser (about 40 MB on the first visit). -->
-        <div class="browser demo" id="kestrel-demo" data-src="https://emrearslan01.github.io/bank-recon-dwh/">
-          <span class="browser-bar"><i></i><i></i><i></i><b>emrearslan01.github.io/bank-recon-dwh</b>
-            <a class="open-tab" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer" aria-label="Open the demo in a new tab">↗</a></span>
+        <div class="browser demo" data-src="https://emrearslan01.github.io/bank-recon-dwh/">
+          <span class="browser-bar"><b>emrearslan01.github.io/bank-recon-dwh</b>
+            <a class="open-tab" href="https://emrearslan01.github.io/bank-recon-dwh/" target="_blank" rel="noreferrer">Open in a new tab ↗</a></span>
           <div class="demo-stage">
             <button class="demo-launch" type="button">
-              <!-- A small chart drawn with CSS, only as decoration -->
-              <span class="demo-art" aria-hidden="true"><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:63%"></i><i style="--h:79%"></i><i style="--h:74%"></i><i style="--h:90%"></i></span>
               <span class="demo-play" aria-hidden="true">▶</span>
-              <span class="demo-text"><strong>Launch the live demo</strong><span>Runs here in the page · real SQL in your browser</span></span>
+              <span class="demo-text"><strong>Run the demo here</strong><span>Real SQL on a database in your browser · about 40 MB on the first visit</span></span>
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Second project: the same layout as the featured one, smaller and mirrored. Live demo on click. -->
-      <article class="feature feature-small project spot reveal" data-category="data end-to-end">
-        <div class="feature-text">
-          <p class="tag-row"><span class="tag">Data</span><span class="tag">Machine learning</span><span class="tag">Banking</span></p>
-          <h3>Kestrel Bank: <em>mortgage collateral valuation model</em></h3>
-          <p class="feature-lead">
+      <article class="project" data-category="data end-to-end">
+        <div class="project-text">
+          <p class="meta"><span class="index">02</span>Data · Machine learning · Banking</p>
+          <h3>Kestrel Bank: mortgage collateral valuation model</h3>
+          <p class="summary">
             What is the flat behind each mortgage worth today, and how sure are we? I deduplicated
             and cleaned 195,000 listing rows from 15 Polish cities with SQL, trained a model that
             gives every flat a value with an 80% range, and used it to stress-test a book of
             5,000 loans. The model runs in the browser, and a test proves it matches Python.
           </p>
           <dl class="stats">
-            <div><dt data-count="61.7" data-decimals="1" data-suffix="%">61.7%</dt><dd>of valuations within ±10% on unseen months (baseline: 53.9%)</dd></div>
-            <div><dt data-count="80" data-decimals="1" data-suffix="%">80.0%</dt><dd>of prices inside the 80% range</dd></div>
+            <div><dt>61.7%</dt><dd>of valuations within ±10% on unseen months (baseline: 53.9%)</dd></div>
+            <div><dt>80.0%</dt><dd>of prices inside the 80% range</dd></div>
             <div><dt>92,967</dt><dd>flats after SQL deduplication</dd></div>
-            <div><dt data-count="66">66</dt><dd>automated tests in CI</dd></div>
+            <div><dt>66</dt><dd>automated tests in CI</dd></div>
           </dl>
           <p class="stack">SQL · DuckDB · Python · pandas · LightGBM · SHAP · MLflow · ONNX · React · GitHub Actions</p>
           <div class="actions">
@@ -156,56 +134,54 @@
         </div>
         <!-- Loaded only on click: the app downloads the model (about 6 MB) and values flats in the browser. -->
         <div class="browser demo" data-src="https://emrearslan01.github.io/collateral-avm/">
-          <span class="browser-bar"><i></i><i></i><i></i><b>emrearslan01.github.io/collateral-avm</b>
-            <a class="open-tab" href="https://emrearslan01.github.io/collateral-avm/" target="_blank" rel="noreferrer" aria-label="Open the demo in a new tab">↗</a></span>
+          <span class="browser-bar"><b>emrearslan01.github.io/collateral-avm</b>
+            <a class="open-tab" href="https://emrearslan01.github.io/collateral-avm/" target="_blank" rel="noreferrer">Open in a new tab ↗</a></span>
           <div class="demo-stage">
+            <img class="demo-poster" src="assets/collateral-avm-stress.webp" alt="The stress test screen of the valuation app" width="1440" height="900" loading="lazy">
             <button class="demo-launch" type="button">
-              <span class="demo-art" aria-hidden="true"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:90%"></i><i style="--h:84%"></i><i style="--h:66%"></i><i style="--h:49%"></i><i style="--h:34%"></i></span>
               <span class="demo-play" aria-hidden="true">▶</span>
-              <span class="demo-text"><strong>Launch the live demo</strong><span>Runs here in the page · the model values a flat in your browser</span></span>
+              <span class="demo-text"><strong>Run the demo here</strong><span>The model values a flat in your browser · about 6 MB</span></span>
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Third project: text on the left. -->
-      <article class="feature feature-small feature-plain project spot reveal" data-category="end-to-end">
-        <div class="feature-text">
-          <p class="tag-row"><span class="tag">Live product</span><span class="tag">End to end</span><span class="tag">E-commerce</span></p>
-          <h3>Socialboostart: <em>social media growth platform</em></h3>
-          <p class="feature-lead">
+      <article class="project" data-category="end-to-end">
+        <div class="project-text">
+          <p class="meta"><span class="index">03</span>Live product · E-commerce · End to end</p>
+          <h3>Socialboostart: social media growth platform</h3>
+          <p class="summary">
             An e-commerce platform for social media growth services that I built and run end to end:
             the service catalogue and combo packages, checkout without passwords, order tracking,
             customer support, a blog and a referral programme.
           </p>
-          <dl class="stats stats-3">
-            <div><dt data-count="7">7</dt><dd>platforms</dd></div>
-            <div><dt data-count="36">36</dt><dd>services</dd></div>
-            <div><dt data-count="4">4</dt><dd>combo packages</dd></div>
+          <dl class="stats">
+            <div><dt>7</dt><dd>platforms</dd></div>
+            <div><dt>36</dt><dd>services</dd></div>
+            <div><dt>4</dt><dd>combo packages</dd></div>
           </dl>
           <div class="actions">
             <a class="button primary" href="https://www.socialboostart.com/" target="_blank" rel="noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <a class="browser shot" href="https://www.socialboostart.com/" target="_blank" rel="noreferrer" aria-label="Open socialboostart.com">
-          <span class="browser-bar"><i></i><i></i><i></i><b>socialboostart.com</b></span>
+          <span class="browser-bar"><b>socialboostart.com</b></span>
           <img src="assets/socialboostart-home.webp" alt="The Socialboostart home page" width="1440" height="810" loading="lazy">
         </a>
       </article>
 
-      <!-- Fourth project: mirrored. -->
-      <article class="feature feature-small project spot reveal" data-category="mobile end-to-end">
-        <div class="feature-text">
-          <p class="tag-row"><span class="tag">Live app</span><span class="tag">Mobile</span><span class="tag">Loyalty &amp; CRM</span></p>
-          <h3>İmesta Coffee: <em>loyalty app &amp; CRM</em></h3>
-          <p class="feature-lead">
+      <article class="project" data-category="mobile end-to-end">
+        <div class="project-text">
+          <p class="meta"><span class="index">04</span>Live app · Mobile · Loyalty &amp; CRM</p>
+          <h3>İmesta Coffee: loyalty app &amp; CRM</h3>
+          <p class="summary">
             A loyalty app and CRM for a coffee roastery chain. Customers scan a QR code at the counter
             to collect stamps (buy 5, get 1 free), campaigns apply by time of day, and ranks and a
             monthly leaderboard reward the regulars. I designed the relational data model behind
             visit and reward tracking and shipped the app to both stores.
           </p>
-          <dl class="stats stats-3">
-            <div><dt data-count="2">2</dt><dd>stores: App Store &amp; Google Play</dd></div>
+          <dl class="stats">
+            <div><dt>2</dt><dd>stores: App Store &amp; Google Play</dd></div>
             <div><dt>5+</dt><dd>branches use it daily</dd></div>
             <div><dt>v3.0</dt><dd>current release</dd></div>
           </dl>
@@ -214,100 +190,75 @@
           </div>
         </div>
         <a class="phones" href="https://apps.apple.com/app/i-mesta-coffee/id6759740584" target="_blank" rel="noreferrer" aria-label="Open İmesta Coffee on the App Store">
-          <img class="phone phone-left" src="assets/imesta-home.webp" alt="Home screen with the coffee stamp card" width="414" height="756" loading="lazy">
-          <img class="phone phone-right" src="assets/imesta-leaderboard.webp" alt="Regular of the month leaderboard" width="414" height="756" loading="lazy">
-          <img class="phone phone-mid" src="assets/imesta-qr.webp" alt="QR code that the barista scans for a stamp" width="414" height="756" loading="lazy">
+          <img src="assets/imesta-home.webp" alt="Home screen with the coffee stamp card" width="414" height="756" loading="lazy">
+          <img src="assets/imesta-qr.webp" alt="QR code that the barista scans for a stamp" width="414" height="756" loading="lazy">
+          <img src="assets/imesta-leaderboard.webp" alt="Regular of the month leaderboard" width="414" height="756" loading="lazy">
         </a>
       </article>
 
-      <!-- Fifth project: text on the left. -->
-      <article class="feature feature-small feature-plain project spot reveal" data-category="frontend end-to-end">
-        <div class="feature-text">
-          <p class="tag-row"><span class="tag">Live website</span><span class="tag">Frontend</span><span class="tag">Real estate</span></p>
-          <h3>KRİTER: <em>real estate agency website</em></h3>
-          <p class="feature-lead">
+      <article class="project" data-category="frontend end-to-end">
+        <div class="project-text">
+          <p class="meta"><span class="index">05</span>Live website · Frontend · Real estate</p>
+          <h3>KRİTER: real estate agency website</h3>
+          <p class="summary">
             The website of a real estate agency in Ankara, built to turn visitors into leads:
             a listings showcase, a free property valuation form, a "find me a home" request form
             and a mortgage calculator that shows the monthly payment instantly. Every form asks
             for KVKK (Turkish data protection) consent before anything is sent.
           </p>
-          <dl class="stats stats-3">
-            <div><dt data-count="54">54</dt><dd>live listings</dd></div>
-            <div><dt data-count="3">3</dt><dd>lead tools</dd></div>
-            <div><dt data-count="8">8</dt><dd>areas of Ankara</dd></div>
+          <dl class="stats">
+            <div><dt>54</dt><dd>live listings</dd></div>
+            <div><dt>3</dt><dd>lead tools</dd></div>
+            <div><dt>8</dt><dd>areas of Ankara</dd></div>
           </dl>
           <div class="actions">
             <a class="button primary" href="https://www.kriterimiz.com/" target="_blank" rel="noreferrer">Visit the site <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <a class="browser shot" href="https://www.kriterimiz.com/" target="_blank" rel="noreferrer" aria-label="Open kriterimiz.com">
-          <span class="browser-bar"><i></i><i></i><i></i><b>kriterimiz.com</b></span>
+          <span class="browser-bar"><b>kriterimiz.com</b></span>
           <img src="assets/kriter-home.webp" alt="The KRİTER home page with featured listings" width="1440" height="810" loading="lazy">
         </a>
       </article>
 
-      <!-- Smaller projects go here as cards (see README.md). The grid hides itself while empty. -->
-      <div class="grid" id="project-grid"></div>
-
-      <!-- Not a project: a note that more work is on the way. Remove it once there are three cards in the grid. -->
-      <a class="next-strip spot reveal" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">
-        <span class="next-index" aria-hidden="true">06</span>
-        <span class="next-text"><strong>More projects on the way</strong><span>New software and data projects are added here with their code, documentation and results.</span></span>
-        <span class="next-link">Follow on GitHub <span aria-hidden="true">↗</span></span>
-      </a>
       <p class="empty" id="empty" hidden>No projects in this category yet.</p>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section id="experience" class="section">
+      <header class="section-head"><h2>Experience</h2></header>
+      <ul class="rows">
+        <li><div class="when">Mar 2026 – present</div><div><strong>Mobile &amp; CRM Developer</strong><em>İmesta Coffee Roastery · freelance</em><p>Designed the data model behind QR-code visit and reward tracking for a loyalty app and CRM, live on the App Store and Google Play across the chain's branches.</p></div></li>
+        <li><div class="when">Jan 2026 – Oct 2026</div><div><strong>Developer</strong><em>Novus Digital · contract</em><p>Built scheduled jobs and scrapers on external REST APIs, with metrics stored and queried in SQL for customer-facing reporting; owned deployment to live launch.</p></div></li>
+        <li><div class="when">May 2025 – Sept 2025</div><div><strong>Frontend Developer</strong><em>Euromet</em><p>Built data-heavy dashboards for international partner teams on REST and GraphQL APIs; improved page load by about 30%.</p></div></li>
+        <li><div class="when">Sept 2024 – Oct 2024</div><div><strong>Data Analyst, internship</strong><em>VeriPark · Istanbul</em><p>Cleaned, transformed and modelled banking data with SQL (T-SQL, PostgreSQL) on .NET-based internal banking tools; wrote and optimised queries to prepare data sets for the team.</p></div></li>
+        <li><div class="when">Feb 2023 – Aug 2023</div><div><strong>Frontend Developer</strong><em>Qodify · Netherlands, remote</em><p>Delivered responsive interfaces in English on two-week Scrum sprints.</p></div></li>
+      </ul>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section id="skills" class="section">
+      <header class="section-head"><h2>Skills</h2></header>
+      <div class="columns">
+        <div><h3>SQL &amp; data modelling</h3><p>T-SQL and PostgreSQL: joins, CTEs, window functions, views, stored procedures. Relational models (ERD, normalisation), data warehouses, reconciliation rules.</p></div>
+        <div><h3>Analysis &amp; reporting</h3><p>Python (pandas, NumPy, scikit-learn): cleaning, validation and quality checks, anomaly detection, models with measured accuracy. Power BI and dashboards for business users.</p></div>
+        <div><h3>Software end to end</h3><p>React, JavaScript / TypeScript, REST APIs, Docker, Git, GitHub Actions: from idea and design to a tested, deployed product.</p></div>
+      </div>
     </section>
 
     <!-- ================= About ================= -->
     <section id="about" class="section">
-      <header class="section-head reveal">
-        <p class="kicker">02 — About</p>
-        <h2>About <em>me.</em></h2>
-      </header>
-
-      <div class="bento">
-        <div class="tile tile-bio spot reveal">
-          <p class="big">I'm a Computer Engineering graduate and a Computer Science Master's student specializing in Data Science at PJATK in Warsaw. In 2026 I moved from Turkey to Poland to build a career at the intersection of <em>software development</em> and <em>data.</em></p>
+      <header class="section-head"><h2>About</h2></header>
+      <div class="about">
+        <div class="about-text">
+          <p>I'm a Computer Engineering graduate and a Computer Science Master's student specialising in Data Science at PJATK in Warsaw. In 2026 I moved from Turkey to Poland to build a career at the intersection of software development and data.</p>
+          <p>Before Warsaw I built Socialboostart, an online marketing platform, and spent years in real estate sales in Turkey, so I look at every product from both the engineering side and the customer side.</p>
         </div>
-        <div class="tile tile-half spot reveal">
-          <p class="tile-label">What drives me</p>
-          <p class="tile-text">I like taking messy, real-world problems and turning them into something that actually works — a responsive React frontend, a pipeline that makes sense of live city data, or a product I run end to end.</p>
-        </div>
-        <div class="tile tile-half spot reveal">
-          <p class="tile-label">Before Warsaw</p>
-          <p class="tile-text">I built Socialboostart, an online marketing (SMM) platform, and spent years in real estate sales back in Turkey — so I look at every product from both the engineering side and the customer side.</p>
-        </div>
-        <div class="tile tile-how spot reveal">
-          <p class="tile-label">What I do</p>
-          <ol class="steps steps-3">
-            <li><strong>SQL &amp; data modelling</strong><span>T-SQL and PostgreSQL: joins, CTEs, window functions, views, stored procedures; relational models (ERD, normalisation).</span></li>
-            <li><strong>Analysis &amp; reporting</strong><span>Python (pandas, NumPy): cleaning, validation and quality checks, anomaly detection, dashboards for business users.</span></li>
-            <li><strong>Software end to end</strong><span>React, JavaScript / TypeScript, REST APIs: from idea and design to a deployed, working product.</span></li>
-          </ol>
-        </div>
-        <div class="tile tile-how spot reveal">
-          <p class="tile-label">Experience</p>
-          <ul class="jobs">
-            <li><strong>Data Analyst, internship</strong><em>VeriPark, Istanbul</em><time>Sept 2024 – Oct 2024</time><span>Cleaned, transformed and modelled banking data with SQL (T-SQL, PostgreSQL) on .NET-based internal banking tools; wrote and optimised queries to prepare data sets for the team.</span></li>
-            <li><strong>Mobile &amp; CRM Developer</strong><em>İmesta Coffee Roastery, freelance</em><time>Mar 2026 – present</time><span>Designed the data model behind QR-code visit and reward tracking for a loyalty app and CRM, live on the App Store and Google Play across the chain's branches.</span></li>
-            <li><strong>Developer</strong><em>Novus Digital, contract</em><time>Jan 2026 – Oct 2026</time><span>Built scheduled jobs and scrapers on external REST APIs, with metrics stored and queried in SQL for customer-facing reporting; owned deployment to live launch.</span></li>
-            <li><strong>Frontend Developer</strong><em>Euromet</em><time>May 2025 – Sept 2025</time><span>Built data-heavy dashboards for international partner teams on REST and GraphQL APIs; improved page load by about 30%.</span></li>
-            <li><strong>Frontend Developer</strong><em>Qodify, Netherlands (remote)</em><time>Feb 2023 – Aug 2023</time><span>Delivered responsive interfaces in English on two-week Scrum sprints.</span></li>
-          </ul>
-        </div>
-        <div class="tile tile-half spot reveal">
-          <p class="tile-label">Education</p>
-          <ul class="edu">
+        <div>
+          <h3>Education</h3>
+          <ul class="plain">
             <li><strong>MSc Computer Science, Data Science</strong><span>Polish-Japanese Academy of Information Technology (PJATK), Warsaw · 2026 – present</span></li>
             <li><strong>BSc Computer Engineering</strong><span>Çankaya University, Ankara · 2020 – 2024 · taught in English</span></li>
-          </ul>
-        </div>
-        <div class="tile tile-half spot reveal">
-          <p class="tile-label">Languages</p>
-          <ul class="edu">
-            <li><strong>English</strong><span>Professional working proficiency (C1)</span></li>
-            <li><strong>Turkish</strong><span>Native</span></li>
-            <li><strong>German · Polish</strong><span>Elementary (A2) · Elementary (A1, learning)</span></li>
           </ul>
         </div>
       </div>
@@ -315,23 +266,22 @@
 
     <!-- ================= Contact ================= -->
     <section id="contact" class="section">
-      <div class="cta spot reveal">
-        <p class="kicker">03 — Contact</p>
-        <h2>Let's <em>talk.</em></h2>
-        <p class="lead">Open to junior data and reporting analyst roles in Warsaw, hybrid or remote.</p>
-        <div class="actions">
-          <a class="button primary" href="mailto:ynsemrearsln23@gmail.com">ynsemrearsln23@gmail.com</a>
-          <a class="button" href="tel:+48505727990">+48 505 727 990</a>
-          <a class="button" href="https://www.linkedin.com/in/yunus-emre-arslan-3234571b4" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+      <header class="section-head">
+        <h2>Contact</h2>
+        <p>Open to junior data and reporting analyst roles in Warsaw, hybrid or remote.</p>
+      </header>
+      <div class="actions">
+        <a class="button primary" href="mailto:ynsemrearsln23@gmail.com">ynsemrearsln23@gmail.com</a>
+        <a class="button" href="tel:+48505727990">+48 505 727 990</a>
+        <a class="button" href="https://www.linkedin.com/in/yunus-emre-arslan-3234571b4" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/emrearslan01" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span>© <span id="year">2026</span> Yunus Emre Arslan</span>
-    <span>Hand-written HTML &amp; CSS · no trackers</span>
+    <span>Plain HTML &amp; CSS · no trackers</span>
     <a href="#top">Back to top ↑</a>
   </footer>
 

@@ -1,7 +1,5 @@
-// Progressive enhancements. Without this file the page still shows everything;
-// it only loses the filter buttons and the animations.
-
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+// Small enhancements. Without this file the page still shows everything;
+// it only loses the theme switch, the filter buttons and the in-page demos.
 
 // ---------------------------------------------------------------- 1. Theme
 // The script in <head> already set data-theme. The button switches it and
@@ -29,6 +27,7 @@ const CATEGORY_NAMES = {
   all: 'All',
   data: 'Data',
   frontend: 'Frontend',
+  mobile: 'Mobile',
   'end-to-end': 'End to end',
 }
 const categoryName = (code) => CATEGORY_NAMES[code] ?? code.charAt(0).toUpperCase() + code.slice(1)
@@ -38,10 +37,7 @@ function showCategory(category) {
   for (const project of projects) {
     const show = category === 'all' || categoriesOf(project).includes(category)
     project.hidden = !show
-    if (show) {
-      visible += 1
-      project.classList.add('visible') // a filtered-in card must not wait for a scroll
-    }
+    if (show) visible += 1
   }
   emptyNote.hidden = visible > 0
   for (const button of filters.children) {
@@ -66,65 +62,7 @@ if (projects.length >= 2) {
   showCategory('all')
 }
 
-// ------------------------------------------------------ 3. Reveal on scroll
-// Elements with class "reveal" fade in when they enter the window.
-// Neighbours get a small delay each, so a row of cards appears one by one.
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries
-      .filter((entry) => entry.isIntersecting)
-      .forEach((entry, index) => {
-        entry.target.style.setProperty('--delay', `${index * 70}ms`)
-        entry.target.classList.add('visible')
-        revealObserver.unobserve(entry.target) // only once
-      })
-  },
-  { threshold: 0.1 },
-)
-document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element))
-
-// ------------------------------------------------------- 4. Counting numbers
-// <dt data-count="91.6" data-decimals="1" data-suffix="%"> counts from 0 to 91.6%.
-function countUp(element) {
-  const target = Number(element.dataset.count)
-  const decimals = Number(element.dataset.decimals ?? 0)
-  const suffix = element.dataset.suffix ?? ''
-  const duration = 1400
-  const start = performance.now()
-  function frame(now) {
-    const progress = Math.min((now - start) / duration, 1)
-    const eased = 1 - (1 - progress) ** 3 // fast at first, slow at the end
-    element.textContent = (target * eased).toFixed(decimals) + suffix
-    if (progress < 1) requestAnimationFrame(frame)
-  }
-  requestAnimationFrame(frame)
-}
-if (!reducedMotion) {
-  const countObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          countUp(entry.target)
-          countObserver.unobserve(entry.target)
-        }
-      }
-    },
-    { threshold: 0.6 },
-  )
-  document.querySelectorAll('[data-count]').forEach((element) => countObserver.observe(element))
-}
-
-// ------------------------------------------- 5. Light that follows the mouse
-// CSS draws a soft glow at (--mx, --my) inside every ".spot" element.
-for (const element of document.querySelectorAll('.spot')) {
-  element.addEventListener('pointermove', (event) => {
-    const box = element.getBoundingClientRect()
-    element.style.setProperty('--mx', `${event.clientX - box.left}px`)
-    element.style.setProperty('--my', `${event.clientY - box.top}px`)
-  })
-}
-
-// ------------------------------------------------ 6. Live demo on click
+// ------------------------------------------------ 3. Live demo on click
 // The demo is a whole web app with an in-browser database, so it is loaded only
 // when the visitor asks for it: the button is replaced by an <iframe> of the app.
 for (const demo of document.querySelectorAll('.demo')) {
@@ -144,16 +82,5 @@ for (const demo of document.querySelectorAll('.demo')) {
   })
 }
 
-// ------------------------------------- 7. Navigation bar and progress line
-const nav = document.getElementById('nav')
-const progress = document.getElementById('progress')
-function onScroll() {
-  nav.classList.toggle('scrolled', window.scrollY > 12)
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight
-  progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`
-}
-window.addEventListener('scroll', onScroll, { passive: true })
-onScroll()
-
-// ------------------------------------------------------------- 8. Footer year
+// ------------------------------------------------------------- 4. Footer year
 document.getElementById('year').textContent = new Date().getFullYear()
